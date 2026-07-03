@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+*.log
+runs/
+uploads/
+static/results/
+dist/
+*.rar
+*.zip
+~$*
+
+# Training cache (regenerated automatically)
+*.cache
+labels.cache
+
+dataset/data_skin/
+dataset/label_skin/
+dataset/labels_skin_yolo/
+
+# Keep checkpoints and bundled results
+!checkpoints/
+!results/

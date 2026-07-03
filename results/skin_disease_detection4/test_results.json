@@ -1,0 +1,13 @@
+{
+  "model_path": "D:\\software\\code_backup\\job_new\\skin2\\runs\\detect\\skin_disease_detection4/weights/best.pt",
+  "test_set": "dataset\\test",
+  "evaluation_time": "2025-11-10 13:59:41",
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "metrics": {
+    "mAP50": 0.9902729032600092,
+    "mAP50-95": 0.9048679781298393,
+    "precision": 0.9793828976548761,
+    "recall": 0.9850597609561753
+  }
+}

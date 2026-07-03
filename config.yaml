@@ -1,0 +1,64 @@
+# 数据集配置
+dataset:
+  train_path: dataset/data
+  labels_path: dataset/labels
+  classes: ["micronucleus"]
+  img_size: 640
+  batch_size: 16
+  num_workers: 4
+
+# 模型配置
+model:
+  name: "yolo_freq_enhanced"
+  backbone: "yolov8n"  # yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  num_classes: 1
+  
+# 频域增强模块配置
+frequency_domain:
+  # 频域多尺度特征融合 (FMSFF)
+  fmsff:
+    enabled: true
+    scales: [1, 2, 4]  # 多尺度因子
+    fusion_method: "adaptive"  # adaptive, weighted, attention
+    
+  # 频域对比学习 (FDCL)
+  fdcl:
+    enabled: true
+    temperature: 0.07
+    projection_dim: 128
+    use_frequency_augmentation: true
+
+# 训练配置
+training:
+  epochs: 40
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  box: 7.5  # box loss gain
+  cls: 0.5  # cls loss gain
+  dfl: 1.5  # dfl loss gain
+  pose: 12.0
+  kobj: 2.0
+  label_smoothing: 0.0
+  nbs: 64
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+
+# 验证配置
+validation:
+  val_split: 0.2
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+# 保存配置
+save:
+  project: runs/detect
+  name: skin_disease_detection
+  save_period: 10
+
+

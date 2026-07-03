@@ -1,0 +1,9 @@
+# Test-set-only config (paths relative to repo root)
+path: dataset/test
+train: images
+val: images
+test: images
+
+nc: 1
+names:
+  0: micronucleus
